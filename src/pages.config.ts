@@ -55,7 +55,7 @@ export const pagesConfig = {
    */
   home: {
     title: 'Home',
-    description: 'Applied data scientist in London. Forecasting models, scoring engines and analytical products, written up as case studies.',
+    description: 'Product data scientist in London. Experimentation, causal inference and retention, written up as case studies.',
   },
   
   /**
@@ -85,7 +85,7 @@ export const pagesConfig = {
     title: 'Journey - Career Growth & Learning Timeline',
     description: 'A chronological timeline of my professional journey, highlighting key milestones, learning moments, and career transitions that shaped my growth as an engineer.',
     heading: 'Journey',
-    intro: 'Where I have worked and what I did there, from enterprise data at Dangote to the State of AI Talent at Zeki Data.',
+    intro: 'Where I have worked and what I did there, from enterprise data at Dangote to research on the State of AI Talent.',
   },
   
   /**

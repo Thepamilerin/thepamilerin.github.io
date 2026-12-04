@@ -8,11 +8,11 @@ overview: "An end-to-end analysis of a two-arm test on 90,189 users: whether mov
 problem: "The hypothesis was that earlier friction filters out uncommitted users and raises long-term retention among those who stay. The decision rule was to ship only if day-7 retention improves and total engagement holds."
 constraints:
   - "Public data, so assignment cannot be audited at source"
-  - "Segments are defined by engagement after the fact, so they need a multiple-comparison correction"
-approach: "Powered the test for a one percentage point effect before looking at results, checked the split for sample ratio mismatch, then ran a two-proportion z-test with Wilson intervals alongside a Beta-Binomial Bayesian model. Broke results down by casual, core and power users with a Bonferroni correction."
+  - "Engagement is measured after assignment, so cuts by rounds played are exploratory only"
+approach: "Checked the sample size against a one percentage point effect, checked the split for sample ratio mismatch, then ran a two-proportion z-test with Wilson intervals alongside a Beta-Binomial Bayesian model. Reported cuts by rounds played as exploratory, with a Bonferroni threshold."
 keyDecisions:
   - decision: "Check randomisation before reading the result"
-    reasoning: "A broken split makes every later number untrustworthy. The check found a mild mismatch (49.6% against 50.4%, p = 0.009), so the result is reported as directionally valid with a flag, not as clean."
+    reasoning: "A broken split makes every later number untrustworthy. The check found a mild mismatch (49.6% against 50.4%, p = 0.009), so the result is reported as provisional, not as clean."
     alternatives:
       - "Go straight to the retention comparison"
   - decision: "Fix the decision rule before the analysis"
@@ -24,10 +24,12 @@ techStack:
 impact:
   metrics:
     - label: "Sample"
-      value: "90,189 users, 44,700 control and 45,489 treatment, against 38,820 needed per group"
+      value: "90,189 users, 44,700 control and 45,489 treatment, against about 23,700 needed per group for day-7 retention (calculated retrospectively)"
     - label: "Randomisation check"
       value: "Mild mismatch, p = 0.009, flagged"
-  qualitative: "Recommendation: do not ship the later gate. Audit the cause of the mismatch, then test personalised gate placement by segment, and add a 30-day retention measure so the next test covers the full habit window."
+    - label: "Day-7 retention"
+      value: "19.02% at gate 30 against 18.20% at gate 40, p = 0.002"
+  qualitative: "Recommendation: do not ship the later gate. Audit the cause of the mismatch, then test gate placement by segments defined before assignment, and add a 30-day retention measure so the next test covers the full habit window."
 learnings:
   - "A sample ratio check belongs before the results, not in a footnote"
   - "Writing down the decision rule first keeps the recommendation honest"
